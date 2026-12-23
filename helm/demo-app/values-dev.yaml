@@ -1,0 +1,4 @@
+config:
+  APP_ENV: dev
+  APP_MESSAGE: Hello from the DEV environment
+  APP_COLOR: "#1f4e79"

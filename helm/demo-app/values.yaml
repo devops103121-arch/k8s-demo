@@ -1,0 +1,36 @@
+# Defaults. Environment files such as values-dev.yaml override these.
+replicaCount: 2            # used only when autoscaling is disabled
+
+image:
+  repository: demo-app
+  tag: ""                  # empty means Chart.appVersion
+  pullPolicy: IfNotPresent
+
+config:                    # becomes a ConfigMap, then environment variables
+  APP_ENV: default
+  APP_MESSAGE: Hello from Helm
+  APP_COLOR: "#1f4e79"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+resources:
+  requests:
+    cpu: 100m              # the HPA percentage is measured against this
+    memory: 96Mi
+  limits:
+    cpu: 500m
+    memory: 192Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+ingress:
+  enabled: true
+  className: traefik
+  host: demo.local

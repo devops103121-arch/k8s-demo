@@ -1,0 +1,5 @@
+{{ .Release.Name }} installed in namespace {{ .Release.Namespace }} (revision {{ .Release.Revision }}).
+{{- if .Values.ingress.enabled }}
+Open http://{{ .Values.ingress.host }} (needs "minikube tunnel" and an /etc/hosts entry).
+{{- end }}
+Or: kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "demo-app.fullname" . }} 8080:{{ .Values.service.port }}

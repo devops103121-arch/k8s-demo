@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-app
+description: Simple Flask app used to demonstrate Helm templates
+type: application
+version: 0.1.0        # chart version: bump when templates or values change
+appVersion: "1.0.0"   # application version: the default image tag
